@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Humayon Kabir | Business & Tech Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-black: #050505;
+            --card-bg: #111111;
+            --primary-purple: #7000ff;
+            --accent-purple: #9d50bb;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --glass: rgba(255, 255, 255, 0.03);
+            --transition: 0.3s ease;
+        }
+
+        /* Light Mode Variables */
+        body.light-mode {
+            --bg-black: #f5f5f7;
+            --card-bg: #ffffff;
+            --text-main: #1d1d1f;
+            --text-dim: #6e6e73;
+            --glass: rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            position: sticky;
+            top: 0;
+            background: var(--bg-black);
+            opacity: 0.95;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, var(--primary-purple), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--primary-purple); }
+
+        #theme-toggle {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            margin-left: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 0;
+            gap: 40px;
+        }
+
+        .hero-content { flex: 1; }
+        .hero-image { flex: 1; text-align: right; }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 15px;
+            background: var(--glass);
+            border: 1px solid var(--primary-purple);
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: var(--primary-purple);
+            margin-bottom: 20px;
+        }
+
+        h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 20px; }
+        h1 span { color: var(--primary-purple); }
+
+        .hero-p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            max-width: 500px;
+            margin-bottom: 35px;
+        }
+
+        .hero-image img {
+            width: 380px;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(112, 0, 255, 0.2);
+        }
+
+        /* --- Stats Grid --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 80px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid var(--glass);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover { border-color: var(--primary-purple); }
+        .stat-card h3 { font-size: 2rem; color: var(--primary-purple); }
+        .stat-card p { color: var(--text-dim); font-size: 0.75rem; text-transform: uppercase; margin-top: 5px;}
+
+        /* --- Grid Layouts --- */
+        section { padding: 60px 0; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 40px; }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--glass);
+            transition: var(--transition);
+        }
+
+        .info-card:hover { transform: translateY(-5px); border-color: var(--primary-purple); }
+        .info-card h4 { color: var(--primary-purple); margin-bottom: 15px; }
+
+        .skill-list { display: flex; flex-wrap: wrap; gap: 10px; }
+        .skill-tag {
+            background: rgba(112, 0, 255, 0.1);
+            color: var(--primary-purple);
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 80px 0 40px;
+            text-align: center;
+            border-top: 1px solid var(--glass);
+        }
+
+        .social-btns { margin: 25px 0; }
+        .social-btns a {
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            margin: 0 15px;
+            transition: var(--transition);
+        }
+        .social-btns a:hover { color: var(--primary-purple); }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            .hero { flex-direction: column-reverse; text-align: center; }
+            .hero-image img { width: 100%; max-width: 320px; height: auto; }
+            .hero-p { margin: 0 auto 35px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav>
+        <div class="logo">HUMAYON K.</div>
+        <div class="nav-right">
+            <div class="nav-links">
+                <a href="#about">Profile</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Education</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <button id="theme-toggle" title="Toggle Day/Night Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero" id="about">
+        <div class="hero-content">
+            <span class="badge">Business Administration @ SUST </span>
+            <h1>I am <span>Humayon Kabir</span> </h1>
+            <p class="hero-p">Building a career where technology meets business intelligence. Dedicated to innovation, startups, and combining creativity with logic.</p>
+            <div class="social-btns">
+                <a href="https://www.linkedin.com/in/humayon-kabir-62a917316"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/Humayon55"><i class="fab fa-github"></i></a>
+                <a href="https://facebook.com/Humayon Kabir"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="1.jpg" alt="Humayon Kabir Riad">
+        </div>
+    </header>
+
+    <div class="stats-grid">
+        <div class="stat-card"><h3>5.00</h3><p>SSC GPA </p></div>
+        <div class="stat-card"><h3>5.00</h3><p>HSC GPA </p></div>
+        <div class="stat-card"><h3>3.65</h3><p>Current CGPA</p></div>
+        <div class="stat-card"><h3>FINANCE</h3><p>Major Focus </p></div>
+        <div class="stat-card"><h3>9/10</h3><p>Canva Skill </p></div>
+        <div class="stat-card"><h3>2024</h3><p>Hult Prize </p></div>
+    </div>
+
+    <section id="skills">
+        <div class="section-header"><h2>Abilities & Tools</h2></div>
+        <div class="grid-2">
+            <div class="info-card">
+                <h4>Software Excellence </h4>
+                <div class="skill-list">
+                    <span class="skill-tag">Canva (8/10) </span>
+                    <span class="skill-tag">MS Word/Power point (8/10) </span>
+                    <span class="skill-tag">Excel </span>
+                    <span class="skill-tag">Photoshop </span>
+                    <span class="skill-tag">HTML/CSS </span>
+                    <span class="skill-tag">Python/C++ </span>
+                </div>
+            </div>
+            <div class="info-card">
+                <h4>Manual Skills </h4>
+                <div class="skill-list">
+                    <span class="skill-tag">Public Speaking </span>
+                    <span class="skill-tag">Creative Writing </span>
+                    <span class="skill-tag">Content Creation </span>
+                    <span class="skill-tag">Communication </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="section-header"><h2>Education & Experience</h2></div>
+        <div class="grid-2">
+            <div class="info-card">
+                <h4>Shahjalal University of Science & Technology</h4>
+                <p style="color: var(--text-dim);">BBA, Dept. of Business Administration [Aguest 2023 – Present]</p>
+                <p style="margin-top:10px; font-size: 0.85rem;">Participated in the Hult Prize On-Campus Program 2024.</p>
+            </div>
+            <div class="info-card">
+                <h4>Innovation Hub (Grantharajya Startup)</h4>
+                <p style="color: var(--text-dim);">Marketing Lead </p>
+                <p style="margin-top:10px; font-size: 0.85rem;">Leading marketing efforts and brand strategy for a SUST-based initiative.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>Let's Connect</h2>
+        <p style="color: var(--text-dim); margin-top: 15px;">Available for collaborations in Sylhet or Chottogram .</p>
+        <div class="social-btns">
+            <p><strong>Email:</strong> humayonkabir107355@gmail.com </p>
+            <p><strong>Phone:</strong> 01830158617 </p>
+        </div>
+        <p style="font-size: 0.7rem; color: var(--text-dim); margin-top: 50px;">&copy; 2026 Humayon Kabir.All Rights Reserved.</p>
+    </footer>
+</div>
+
+<script>
+    const toggleBtn = document.getElementById('theme-toggle');
+    const icon = toggleBtn.querySelector('i');
+    const body = document.body;
+
+    // Check for saved user preference
+    if (localStorage.getItem('theme') === 'light') {
+        body.classList.add('light-mode');
+        icon.classList.replace('fa-moon', 'fa-sun');
+    }
+
+    toggleBtn.addEventListener('click', () => {
+        body.classList.toggle('light-mode');
+        
+        if (body.classList.contains('light-mode')) {
+            icon.classList.replace('fa-moon', 'fa-sun');
+            localStorage.setItem('theme', 'light');
+        } else {
+            icon.classList.replace('fa-sun', 'fa-moon');
+            localStorage.setItem('theme', 'dark');
+        }
+    });
+</script>
+
+</body>
+</html>
